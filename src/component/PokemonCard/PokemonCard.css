@@ -1,0 +1,226 @@
+/* base animation */
+@keyframes cardFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Card */
+.pokemon-card {
+    background: linear-gradient(180deg, #ffffff, #fcfdff);
+    border-radius: 14px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    box-shadow: 0 6px 18px rgba(16, 24, 40, 0.06);
+    transition: transform 0.32s cubic-bezier(.2, .9, .2, 1), box-shadow .25s ease;
+    will-change: transform;
+    animation: cardFadeUp 420ms ease both;
+    /* allow per-card stagger via inline style animationDelay */
+}
+
+/* inner for tilt effect */
+.card-inner {
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    border-radius: 10px;
+    padding: 12px;
+    transform-style: preserve-3d;
+}
+
+/* subtle hover tilt & lift */
+.pokemon-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 18px 36px rgba(8, 12, 30, 0.12);
+}
+
+.pokemon-card:active {
+    transform: translateY(-4px) scale(1.01);
+}
+
+/* id small */
+.pokemon-id {
+    display: block;
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 6px;
+}
+
+/* image container */
+.image-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 120px;
+    margin-bottom: 8px;
+    perspective: 800px;
+}
+
+.pokemon-image {
+    max-width: 120px;
+    max-height: 120px;
+    transition: transform .45s cubic-bezier(.2, .9, .2, 1);
+    transform-origin: center bottom;
+    filter: drop-shadow(0 6px 12px rgba(34, 34, 34, 0.08));
+}
+
+.pokemon-card:hover .pokemon-image {
+    transform: translateY(-6px) rotateX(8deg) scale(1.06);
+}
+
+/* placeholder */
+.image-placeholder {
+    width: 120px;
+    height: 120px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #f0f3f8, #f8fbff);
+    box-shadow: inset 0 -6px 12px rgba(0, 0, 0, 0.02);
+}
+
+/* name */
+.pokemon-name {
+    margin: 6px 0 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #1f2937;
+    letter-spacing: .2px;
+}
+
+/* type badge */
+.type-badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    color: white;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+/* Type colors (examples) */
+/* We'll provide a set of common type colors */
+.type-badge,
+.type-normal {
+    background: #A8A77A;
+}
+
+.type-fire {
+    background: #EE8130;
+}
+
+.type-water {
+    background: #6390F0;
+}
+
+.type-grass {
+    background: #7AC74C;
+}
+
+.type-electric {
+    background: #F7D02C;
+    color: #222;
+}
+
+.type-ice {
+    background: #96D9D6;
+    color: #222;
+}
+
+.type-fighting {
+    background: #C22E28;
+}
+
+.type-poison {
+    background: #A33EA1;
+}
+
+.type-ground {
+    background: #E2BF65;
+    color: #222;
+}
+
+.type-flying {
+    background: #A98FF3;
+    color: #fff;
+}
+
+.type-psychic {
+    background: #F95587;
+}
+
+.type-bug {
+    background: #A6B91A;
+}
+
+.type-rock {
+    background: #B6A136;
+}
+
+.type-ghost {
+    background: #735797;
+}
+
+.type-dragon {
+    background: #6F35FC;
+}
+
+.type-dark {
+    background: #705746;
+}
+
+.type-steel {
+    background: #B7B7CE;
+    color: #222;
+}
+
+.type-fairy {
+    background: #D685AD;
+}
+
+/* also set card border/glow by type */
+.pokemon-card.type-fire {
+    box-shadow: 0 8px 30px rgba(238, 129, 48, 0.10);
+}
+
+.pokemon-card.type-grass {
+    box-shadow: 0 8px 30px rgba(122, 199, 76, 0.08);
+}
+
+.pokemon-card.type-water {
+    box-shadow: 0 8px 30px rgba(99, 144, 240, 0.08);
+}
+
+/* make badges reflect the card's main type color (fallback to normal) */
+.pokemon-card .type-badge {
+    background: #A8A77A;
+}
+
+.pokemon-card.type-fire .type-badge {
+    background: #EE8130;
+}
+
+.pokemon-card.type-water .type-badge {
+    background: #6390F0;
+}
+
+.pokemon-card.type-grass .type-badge {
+    background: #7AC74C;
+}
+
+.pokemon-card.type-electric .type-badge {
+    background: #F7D02C;
+    color: #222;
+}
+
+/* add other mappings similarly if you like */

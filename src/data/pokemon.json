@@ -1,0 +1,13 @@
+[
+  {
+    "id": 1,
+    "name": "bulbasaur",
+    "type": "grass",
+    "image": "url_gambar",
+    "base": {
+      "HP": 45,
+      "Attack": 49,
+      "Defense": 49
+    }
+  }
+]

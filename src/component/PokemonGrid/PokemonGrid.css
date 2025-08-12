@@ -1,0 +1,75 @@
+/* Page-level */
+.pokemon-grid-page {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #f7fbff 0%, #fbf7ff 100%);
+    background-attachment: fixed;
+    padding-bottom: 60px;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Hero header */
+.hero {
+    background: linear-gradient(90deg, rgba(255, 72, 72, 1), rgba(255, 110, 110, 0.95));
+    color: white;
+    padding: 18px 24px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.hero h1 {
+    margin: 0;
+    font-size: 28px;
+    letter-spacing: 0.6px;
+}
+
+.hero p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    opacity: 0.95;
+}
+
+/* Search */
+.search-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 18px 0;
+}
+
+.search-input {
+    width: 320px;
+    max-width: calc(100% - 40px);
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(34, 34, 34, 0.08);
+    box-shadow: 0 4px 14px rgba(47, 89, 230, 0.03);
+    font-size: 14px;
+    outline: none;
+    transition: box-shadow .18s ease, transform .12s ease;
+}
+
+.search-input:focus {
+    box-shadow: 0 6px 22px rgba(47, 89, 230, 0.12);
+    transform: translateY(-2px);
+}
+
+/* Grid */
+.pokemon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 20px;
+    width: min(1200px, 95%);
+    margin: 0 auto;
+    padding: 12px 0 80px;
+}
+
+/* Loading text */
+.loading {
+    grid-column: 1/-1;
+    text-align: center;
+    color: #444;
+    font-weight: 600;
+    opacity: 0.8;
+}
